@@ -15,7 +15,9 @@ cfg = fj.load_sync_cfg()
 base = cfg["webdav_url"].rstrip("/")
 user, pwd = cfg["webdav_user"], cfg["webdav_pass"]
 
-for login in ["feifeigg", "xiaoyanzi", "baozi"]:
+# 从本机用户配置读取所有账号，避免硬编码任何个人标识
+logins = [u.get("login") for u in fj.load_users().get("users", []) if u.get("login")]
+for login in logins:
     local = fj.load_account(login)
     url = base + "/" + quote(login) + "/account.dat"
     st, body = fj.webdav_req("GET", url, user, pwd)

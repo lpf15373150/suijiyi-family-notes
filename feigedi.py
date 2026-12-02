@@ -86,8 +86,8 @@ def clear_auto():
 def load_users():
     fp = os.path.join(app_dir(), USERS_FILE)
     if not os.path.exists(fp):
-        data = {"version": 2, "admin": "feifeigg",
-                "users": [{"login": "feifeigg", "alias": "老爸"}, {"login": "xiaoyanzi", "alias": "老妈"}]}
+        data = {"version": 2, "admin": "admin",
+                "users": [{"login": "admin", "alias": "管理员"}, {"login": "member", "alias": "家庭成员"}]}
         json.dump(data, open(fp, "w", encoding="utf-8"), ensure_ascii=False, indent=2); return data
     try: return json.load(open(fp, encoding="utf-8"))
     except Exception: return {"version": 2, "admin": "", "users": []}
