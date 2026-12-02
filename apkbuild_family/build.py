@@ -59,11 +59,19 @@ mf = re.sub(r'android:versionName="[^"]*"', 'android:versionName="1.%d"' % code,
 open(mf_path, "w", encoding="utf-8").write(mf)
 print("版本号: versionCode=%d versionName=1.%d" % (code, code))
 
-# 1. 生成种子配置：从电脑端配置导入用户 / WebDAV / 密钥 / 主题
-users = jload("users.json", {"version": 2, "admin": "", "users": []})
-sync = jload("sync.json", {"webdav_url": "", "webdav_user": "", "webdav_pass": "", "auto_sync": True, "last_sync": 0})
-key = jload("key.json", {})
-theme = jload("theme.json", {})
+# 1. 生成种子配置
+# --public：公开发布模式。绝不读取本机真实配置，只写占位符；使用者首次启动后在设置里自行填写。
+PUBLIC = "--public" in sys.argv
+if PUBLIC:
+    users = jload("users.example.json", {"version": 2, "admin": "admin", "users": [{"login": "admin", "alias": "管理员"}]})
+    sync = {"webdav_url": "", "webdav_user": "", "webdav_pass": "", "auto_sync": False, "last_sync": 0}
+    key = {}
+    theme = {}
+else:
+    users = jload("users.json", {"version": 2, "admin": "", "users": []})
+    sync = jload("sync.json", {"webdav_url": "", "webdav_user": "", "webdav_pass": "", "auto_sync": True, "last_sync": 0})
+    key = jload("key.json", {})
+    theme = jload("theme.json", {})
 seed = {
     "users": users,
     "sync": {k: sync.get(k, "") for k in ("webdav_url", "webdav_user", "webdav_pass", "auto_sync", "last_sync")},
@@ -74,8 +82,9 @@ seed_path = os.path.join(ASSETS, "www", "seed.js")
 with open(seed_path, "w", encoding="utf-8") as f:
     f.write("// 由电脑端配置自动生成的种子数据（首次启动写入 localStorage）\n")
     f.write("window.FAMILY_SEED = " + json.dumps(seed, ensure_ascii=False) + ";\n")
-print("种子已生成: 用户 %d 位, WebDAV %s, 加密 %s" % (
-    len(users.get("users", [])), "已配置" if sync.get("webdav_url") else "未配置", "开启" if seed["key"] else "关闭"))
+print("种子已生成: 用户 %d 位, WebDAV %s, 加密 %s%s" % (
+    len(users.get("users", [])), "已配置" if sync.get("webdav_url") else "未配置", "开启" if seed["key"] else "关闭",
+    "（公开模式：占位符）" if PUBLIC else ""))
 
 # 1.5 检查页面文件
 for fn in ("index.html", "fernet.js", "store.js", "app.js", "seed.js"):

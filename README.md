@@ -165,11 +165,21 @@ copy dist\随意记.exe 随意记.exe
 
 ### 手机版 APK
 
+自用构建（会读取本机真实配置并写入 APK）：
+
 ```bash
 py -3.10 apkbuild_family/build.py
 ```
 
-构建脚本会自动递增 versionCode，并根据本机 `users.json` / `sync.json` / `key.json` 重新生成 `seed.js`。
+公开发布构建（**强烈推荐**）：
+
+```bash
+py -3.10 apkbuild_family/build.py --public
+```
+
+`--public` 强制不读取本机真实配置，只写入占位符种子（空 WebDAV、空密钥、示例成员）。使用者首次启动后，在「设置」中自行填写 WebDAV 地址、账号、应用密码和密钥。发布到 GitHub Release 的 APK 必须用此模式构建。
+
+构建脚本会递增 versionCode，并重新生成 `seed.js`；加 `--keep-version` 可保持当前版本号不变。
 
 当前构建脚本依赖：
 
@@ -222,6 +232,8 @@ release-assets/
 ```
 
 `随意记.exe` 和 `随意记.apk` 已放在 `release-assets/`，作为 GitHub Release 附件上传即可；该目录已被 `.gitignore` 忽略，不会进入 Git 仓库。
+
+其中 APK 已用 `--public` 模式构建，`seed.js` 只含占位符，不含任何真实凭证。**切勿把自用构建的 APK（含真实账号、密码、密钥）上传公开仓库。** 另外，公开发布版使用独立签名密钥，若你此前安装过自用版，需先卸载再安装。
 
 ---
 
