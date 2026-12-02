@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "admin": "admin",
+  "users": [
+    { "login": "admin", "alias": "管理员" },
+    { "login": "member", "alias": "家庭成员" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "webdav_url": "https://dav.example.com/dav/notes",
+  "webdav_user": "you@example.com",
+  "webdav_pass": "APP_PASSWORD",
+  "auto_sync": false,
+  "last_sync": 0
+}

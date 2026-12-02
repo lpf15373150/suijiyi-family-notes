@@ -1,0 +1,36 @@
+# 本地隐私 / 真实配置（只提交 *.example.json）
+sync.json
+key.json
+users.json
+theme.json
+settings.json
+auto.json
+alert_state.json
+data/
+backups/
+*.dat
+*.idsig
+apkbuild_family/assets/www/seed.js
+
+# 构建产物 / 缓存
+__pycache__/
+*.py[cod]
+build/
+dist/
+_pybuild/
+apkbuild_family/out/
+apkbuild_family/_test/
+apkbuild_family/__pycache__/
+
+# 仅供 GitHub Release 上传的附件，不进仓库
+release-assets/
+
+# 原目录里另一个项目的文件（如误拷入则忽略）
+ratio_tool.py
+ratio_report.html
+cache_kline_*.json
+RatioMonitor.spec
+运行.bat
+比值监测.*
+记事簿.exe
+全家记.*

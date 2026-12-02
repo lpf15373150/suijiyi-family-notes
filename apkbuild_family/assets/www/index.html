@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<title>随意记</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Crect x='12' y='13' width='40' height='38' rx='5' fill='%23fff'/%3E%3Cline x1='18' y1='22' x2='46' y2='22' stroke='%2310b981' stroke-opacity='.5' stroke-width='3'/%3E%3Cline x1='18' y1='32' x2='32' y2='32' stroke='%2310b981' stroke-opacity='.5' stroke-width='3'/%3E%3Cline x1='37' y1='31' x2='49' y2='46' stroke='%23f0932b' stroke-width='5'/%3E%3Cline x1='37' y1='31' x2='32' y2='36' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='37' cy='31' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5f6f8;--surface:#fff;--surface2:#fafafa;--border:#e8e9ed;--text:#1f2430;--sub:#8b93a3;
+  --brand:#10b981;--brand2:#059669;--blue:#4f6bed;--green:#10b981;--red:#ef4444;--shadow:0 2px 12px rgba(20,25,40,.07);
+}
+[data-theme="dark"]{
+  --bg:#14161c;--surface:#20232c;--surface2:#272b35;--border:#353a46;--text:#e8eaf0;--sub:#969eaf;
+  --brand:#34d399;--brand2:#059669;--blue:#7c93ff;--green:#34d399;--red:#f87171;--shadow:0 2px 14px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;height:100vh;overflow:hidden}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+.screen{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden}
+#app-screen{display:flex;flex-direction:column}
+
+/* ---------- 登录 ---------- */
+#login-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#0d9488,#065f46);padding:24px;overflow-y:auto}
+[data-theme="dark"] #login-screen{background:linear-gradient(145deg,#064e3b,#022c22)}
+.login-card{width:100%;max-width:420px;background:var(--surface);border-radius:18px;padding:30px 24px 22px;box-shadow:0 18px 50px rgba(0,0,0,.25);text-align:center}
+.login-logo{font-size:42px;line-height:1}
+.login-title{font-size:24px;font-weight:800;margin:6px 0 2px;letter-spacing:1px}
+.login-sub{font-size:12px;color:var(--sub);margin-bottom:20px}
+.user-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:16px}
+.user-card{width:88px;padding:12px 4px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface2);transition:.15s}
+.user-card:active{transform:scale(.95)}
+.user-card .av{width:42px;height:42px;line-height:42px;border-radius:50%;background:linear-gradient(135deg,#34d399,#0d9488);color:#fff;font-size:19px;font-weight:700;margin:0 auto 6px}
+.user-card .nm{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.login-or{font-size:11px;color:var(--sub);margin:6px 0 12px;position:relative}
+.login-or:before,.login-or:after{content:"";position:absolute;top:50%;width:28%;height:1px;background:var(--border)}
+.login-or:before{left:0}.login-or:after{right:0}
+.login-row{display:flex;gap:8px}
+#login-name{width:100%;padding:11px 12px;border:1.5px solid var(--border);border-radius:10px;background:var(--surface2);outline:none;margin-bottom:12px;text-align:center}
+#login-btn{margin-bottom:2px}
+.btn{border-radius:10px;padding:10px 16px;font-weight:600;transition:.12s;background:var(--surface2);border:1px solid var(--border)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.danger{color:var(--red)}
+.btn.block{display:block;width:100%}
+.login-err{color:var(--red);font-size:12px;min-height:18px;text-align:left;margin-top:8px}
+.login-foot{margin-top:18px;font-size:11px;color:var(--sub);display:flex;justify-content:space-between;align-items:center}
+.link{color:var(--blue);cursor:pointer}
+
+/* ---------- 顶栏 / 底部导航 ---------- */
+.topbar{flex-shrink:0;background:var(--surface);border-bottom:1px solid var(--border);padding:calc(env(safe-area-inset-top) + 9px) 12px 9px;display:flex;align-items:center;gap:9px;min-height:52px}
+.topbar .tt{font-size:16px;font-weight:800;margin-right:auto;white-space:nowrap}
+.topbar .pill{font-size:11px;padding:5px 9px;border-radius:20px;background:var(--surface2);color:var(--sub);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .pill.ok{color:var(--green)}
+.topbar .pill.err{color:var(--red)}
+.icon-btn{width:34px;height:34px;border-radius:9px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.icon-btn:active{background:var(--border)}
+.view{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;-webkit-overflow-scrolling:touch}
+.view::-webkit-scrollbar{width:0}
+.tabbar{flex-shrink:0;display:flex;background:var(--surface);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar .tab{flex:1;padding:9px 0 8px;text-align:center;color:var(--sub);font-size:11px;display:flex;flex-direction:column;gap:2px;align-items:center}
+.tabbar .tab .ic{font-size:19px;line-height:1}
+.tabbar .tab.on{color:var(--brand);font-weight:700}
+.fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 74px);width:52px;height:52px;border-radius:50%;background:var(--brand);color:#fff;font-size:30px;line-height:52px;text-align:center;box-shadow:0 5px 18px rgba(16,185,129,.42);z-index:8}
+.fab:active{transform:scale(.93)}
+
+/* ---------- 笔记 ---------- */
+.filter-bar{position:sticky;top:0;z-index:4;background:var(--surface);padding:9px 12px;border-bottom:1px solid var(--border)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:7px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:6px 11px;border-radius:18px;background:var(--surface2);border:1px solid var(--border);font-size:12px;white-space:nowrap}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip .num{opacity:.7;margin-left:3px}
+.search-row{display:flex;gap:8px;align-items:center}
+.search-row input{flex:1;min-width:0;padding:9px 12px;border-radius:9px;border:1px solid var(--border);background:var(--surface2);outline:none}
+.note-list{padding:10px 12px 80px}
+.note-card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 78px 12px 13px;margin-bottom:9px;box-shadow:var(--shadow)} .card-act{position:absolute;right:8px;top:9px;display:flex;gap:4px} .card-act button{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);font-size:15px;line-height:1} .card-act button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.note-card .nt{font-weight:700;font-size:15px;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note-card .nb{font-size:12px;color:var(--sub);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.note-card .meta{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);margin-top:8px}
+.empty{text-align:center;color:var(--sub);padding:60px 20px;font-size:13px;line-height:2}
+
+/* ---------- 笔记编辑器 ---------- */
+#note-editor{position:absolute;left:0;top:0;width:100%;height:100%;background:var(--bg);z-index:20;display:none;flex-direction:column}
+.ed-head{flex-shrink:0;display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:var(--surface);border-bottom:1px solid var(--border)}
+.ed-head .back{font-size:17px;padding:6px 9px;color:var(--blue)}
+.ed-head input{flex:1;min-width:0;border:none;background:transparent;font-size:16px;font-weight:700;outline:none}
+.ed-tools{flex-shrink:0;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:var(--surface);border-bottom:1px solid var(--border);scrollbar-width:none}
+.ed-tools::-webkit-scrollbar{display:none}
+.ed-tools .btn{padding:6px 10px;font-size:12px;white-space:nowrap}
+.ed-tools .btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.ed-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.ed-body textarea{width:100%;min-height:180px;flex:1;resize:none;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:12px;outline:none;line-height:1.65;font-size:14px}
+.preview{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;line-height:1.7;font-size:14px;min-height:80px}
+.preview h1,.preview h2,.preview h3{margin:.5em 0 .3em}
+.preview p{margin:.35em 0}
+.preview code{background:var(--surface2);padding:1px 4px;border-radius:4px;font-size:12px}
+.preview pre{background:var(--surface2);padding:9px;border-radius:7px;overflow-x:auto}
+.preview blockquote{border-left:3px solid var(--brand);margin:6px 0;padding-left:9px;color:var(--sub)}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{padding:4px 9px;border-radius:14px;background:var(--surface2);border:1px solid var(--border);font-size:12px}
+.tag .x{color:var(--sub);margin-left:4px}
+.tag-row input{border:none;border-bottom:1px dashed var(--border);background:transparent;width:100px;outline:none;padding:4px}
+.ed-status{font-size:11px;color:var(--green);text-align:right;padding:0 4px 12px}
+select.ed-nb{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;max-width:120px}
+
+/* ---------- 记账 ---------- */
+.month-nav{display:flex;align-items:center;justify-content:center;gap:20px;padding:11px;background:var(--surface);border-bottom:1px solid var(--border)}
+.month-nav .lbl{font-weight:800;font-size:15px;min-width:104px;text-align:center}
+.month-nav button{font-size:21px;color:var(--sub);padding:0 10px}
+.acct-filter{display:flex;gap:8px;padding:9px 12px;background:var(--surface)}
+.acct-filter input,.acct-filter select{border:1px solid var(--border);background:var(--surface2);border-radius:9px;padding:8px 10px;outline:none}
+.acct-filter input{flex:1;min-width:0}
+.cal{background:var(--surface);margin:0 10px 10px;border:1px solid var(--border);border-radius:12px;padding:10px 6px;overflow:hidden}
+.cal-head,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.cal-head div{text-align:center;font-size:11px;color:var(--sub);padding-bottom:5px}
+.cal-cell{min-height:47px;text-align:center;padding:3px 0;border-radius:7px;position:relative}
+.cal-cell.dim{opacity:.28}
+.cal-cell .num{font-size:12px;line-height:15px}
+.cal-cell.today .num{color:var(--brand);font-weight:800}
+.cal-cell.sel{background:rgba(16,185,129,.15)}
+.cal-cell .amt{font-size:9px;line-height:12px;white-space:nowrap}
+.cal-cell .c-out{color:var(--red)}.cal-cell .c-in{color:var(--green)}
+.summary{display:flex;gap:8px;padding:0 12px 10px}
+.summary div{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:10px 6px;text-align:center}
+.summary label{display:block;font-size:11px;color:var(--sub);margin-bottom:4px}
+.summary b{font-size:14px}
+.amt-in{color:var(--green)}.amt-out{color:var(--red)}.amt-bal{color:var(--blue)}
+.stat-card{margin:0 12px 10px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.stat-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;font-weight:700;font-size:13px}
+.stat-tabs,.stat-subtabs{display:flex;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat-tabs div,.stat-subtabs div{flex:1;text-align:center;padding:8px 0;font-size:12px;color:var(--sub)}
+.stat-tabs div.on,.stat-subtabs div.on{color:var(--brand);font-weight:700;border-bottom:2px solid var(--brand)}
+.stat-nav{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font-size:12px;color:var(--sub)}
+.stat-nav button{padding:2px 10px;font-size:17px;color:var(--sub)}
+.stat-nav .home{color:var(--brand);font-size:13px}
+.stat-body{padding:10px 12px}
+.stat-chart{width:100%;height:95px;display:block}
+.rank-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)}
+.rank-row:last-child{border-bottom:none}
+.rank-row .ico{font-size:17px;width:22px;text-align:center}
+.rank-row .mid{flex:1;min-width:0}
+.rank-row .top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.rank-row .top span{color:var(--sub)}
+.track{height:5px;border-radius:3px;background:var(--surface2);overflow:hidden}
+.track i{display:block;height:100%;background:var(--brand);border-radius:3px}
+.rank-row .amt{font-size:12px;font-weight:600}
+.detail-day{font-size:11px;color:var(--sub);padding:8px 0 3px}
+.detail-row{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px}
+.detail-row .mid{flex:1}.detail-row .note{color:var(--sub);font-size:11px;margin-left:6px}
+.acct-list{padding:0 12px 80px}
+.day-head{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);padding:12px 2px 6px}
+.acct-rec{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 11px;margin-bottom:7px}
+.acct-rec .ico{font-size:21px}
+.acct-rec .mid{flex:1;min-width:0}.acct-rec .mid b{display:block;font-size:14px}.acct-rec .mid span{font-size:11px;color:var(--sub)}
+.acct-rec .right{text-align:right}.acct-rec .right b{display:block;font-size:14px}.acct-rec .right span{font-size:10px;color:var(--sub)}
+
+/* ---------- 设置 ---------- */
+.settings{padding:12px 12px 90px}
+.set-group{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:11px;overflow:hidden}
+.set-group .gt{padding:9px 13px;font-size:11px;color:var(--sub);background:var(--surface2)}
+.set-item{display:flex;align-items:center;gap:10px;padding:12px 13px;border-bottom:1px solid var(--border)}
+.set-item:last-child{border-bottom:none}
+.set-item .ico{font-size:18px;width:24px;text-align:center}
+.set-item .txt{flex:1;min-width:0}
+.set-item .txt b{display:block;font-size:14px;font-weight:600}
+.set-item .txt small{display:block;font-size:11px;color:var(--sub);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.set-item .arr{color:var(--sub)}
+
+/* ---------- 弹窗 ---------- */
+.mask{position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.45);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.mask.show{display:flex}
+.modal{width:100%;max-width:520px;background:var(--surface);border-radius:18px 18px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 16px);max-height:88vh;overflow-y:auto;animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.modal h3{margin:0 0 14px;font-size:17px;text-align:center}
+.modal label{display:block;font-size:12px;color:var(--sub);margin:12px 0 5px}
+.modal input,.modal select,.modal textarea{width:100%;padding:10px 11px;border:1px solid var(--border);border-radius:9px;background:var(--surface2);outline:none}
+.modal .row{display:flex;gap:8px;margin-top:16px}
+.modal .row .btn{flex:1}
+.modal .msg{font-size:12px;color:var(--red);min-height:18px;margin-top:8px}
+.seg{display:flex;background:var(--surface2);border-radius:9px;padding:3px;gap:3px}
+.seg button{flex:1;padding:8px;border-radius:7px;color:var(--sub);font-weight:600}
+.seg button.on{background:var(--brand);color:#fff}
+.cats{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.cchip{padding:7px 10px;border-radius:14px;border:1px solid var(--border);background:var(--surface2);font-size:12px}
+.cchip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.user-pick{display:flex;align-items:center;gap:9px;padding:10px;border-radius:9px;border:1px solid var(--border);margin-bottom:7px}
+.user-pick.sel{border-color:var(--brand);background:rgba(16,185,129,.10)}
+.user-pick input{width:auto}
+.manage-row{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid var(--border)}
+.manage-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.manage-row button{padding:5px 8px;border-radius:7px;background:var(--surface2);border:1px solid var(--border);font-size:11px}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:rgba(30,32,40,.92);color:#fff;padding:9px 17px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:100;max-width:85%;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.ok{background:rgba(16,185,129,.94)}#toast.err{background:rgba(239,68,68,.94)}
+</style>
+</head>
+<body data-theme="light">
+
+<!-- ============ 登录 ============ -->
+<div id="login-screen" class="screen">
+  <div class="login-card">
+    <div class="login-logo">📓</div>
+    <div class="login-title">随意记</div>
+    <div class="login-sub">请输入登录名登录</div>
+    <input id="login-name" placeholder="请输入登录名" autocomplete="off">
+    <button class="btn primary block" id="login-btn">登 录</button>
+    <div class="login-err" id="login-err"></div>
+    <div class="login-foot">
+      <span>🔐 与电脑端加密互通</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 主应用 ============ -->
+<div id="app-screen" class="screen" style="display:none">
+  <div class="topbar">
+    <div class="tt">📓 随意记</div>
+    <span class="pill" id="top-user">—</span>
+    <span class="pill" id="top-sync">☁ 未同步</span>
+    <button class="icon-btn" id="btn-sync-now" title="立即同步">🔄</button>
+    <button class="icon-btn" id="btn-theme" title="切换主题">🌙</button>
+  </div>
+
+  <!-- 笔记 -->
+  <div id="view-notes" class="view">
+    <div class="filter-bar">
+      <div class="chips" id="note-filter"></div>
+      <div class="search-row"><input id="note-search" placeholder="🔍 搜索标题、正文、标签…"></div>
+    </div>
+    <div class="note-list" id="note-list"></div>
+    <button class="fab" id="fab-note">＋</button>
+  </div>
+
+  <!-- 记账 -->
+  <div id="view-acct" class="view" style="display:none">
+    <div class="month-nav">
+      <button id="acct-prev">‹</button><div class="lbl" id="acct-month">—</div><button id="acct-next">›</button>
+    </div>
+    <div class="acct-filter">
+      <input id="acct-search" placeholder="🔍 搜索备注、分类…">
+      <select id="acct-type"><option value="all">全部</option><option value="expense">支出</option><option value="income">收入</option></select>
+    </div>
+    <div class="cal" id="cal-box"></div>
+    <div class="summary">
+      <div><label>收入</label><b class="amt-in" id="st-in">¥0.00</b></div>
+      <div><label>支出</label><b class="amt-out" id="st-out">¥0.00</b></div>
+      <div><label>结余</label><b id="st-bal">¥0.00</b></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-head"><span>📊 收支统计</span><span class="link" id="stat-fold">收起</span></div>
+      <div id="stat-wrap">
+        <div class="stat-nav"><button data-act="prev">‹</button><span class="lbl" id="stat-label">—</span><button data-act="home" class="home">●</button><button data-act="next">›</button></div>
+        <div class="stat-tabs"><div data-g="week">周</div><div data-g="month" class="on">月</div><div data-g="year">年</div></div>
+        <div class="stat-body"><svg class="stat-chart" id="stat-chart" viewBox="0 0 300 100" preserveAspectRatio="none"></svg></div>
+        <div class="stat-subtabs"><div data-m="rank" class="on">支出排行</div><div data-m="detail">支出明细</div></div>
+        <div class="stat-body" id="stat-block"></div>
+      </div>
+    </div>
+    <div class="acct-list" id="acct-list"></div>
+    <button class="fab" id="fab-acct">＋</button>
+  </div>
+
+  <!-- 设置 -->
+  <div id="view-settings" class="view" style="display:none">
+    <div class="settings">
+      <div class="set-group">
+        <div class="gt">账户</div>
+        <div class="set-item"><span class="ico">👤</span><div class="txt"><b id="set-who">—</b><small id="set-who-sub">当前登录成员</small></div></div>
+        <div class="set-item" id="set-users"><span class="ico">👨‍👩‍👧</span><div class="txt"><b>家庭成员管理</b><small>添加/删除成员、设置管理员</small></div><span class="arr">›</span></div>
+        <div class="set-item" id="set-logout"><span class="ico">🚪</span><div class="txt"><b>退出登录</b><small>切换家庭成员</small></div><span class="arr">›</span></div>
+      </div>
+      <div class="set-group">
+        <div class="gt">同步与加密</div>
+        <div class="set-item" id="set-sync"><span class="ico">☁</span><div class="txt"><b>坚果云同步设置</b><small id="set-sync-sub">WebDAV 地址与账号</small></div><span class="arr">›</span></div>
+        <div class="set-item" id="set-sync-now"><span class="ico">🔄</span><div class="txt"><b>立即同步</b><small id="set-last-sync">从未同步</small></div><span class="arr">›</span></div>
+        <div class="set-item" id="set-key"><span class="ico">🔑</span><div class="txt"><b>数据加密密钥</b><small id="set-key-sub">—</small></div><span class="arr">›</span></div>
+      </div>
+      <div class="set-group">
+        <div class="gt">数据管理</div>
+        <div class="set-item" id="set-nb-manage"><span class="ico">📁</span><div class="txt"><b>笔记本管理</b><small>新建、重命名、排序、删除</small></div><span class="arr">›</span></div>
+      </div>
+      <div class="set-group"><div class="gt">关于</div>
+        <div class="set-item"><span class="ico">📓</span><div class="txt"><b>随意记 · 手机版</b><small>与电脑端数据双向同步</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabbar">
+    <div class="tab on" data-v="notes" id="tab-notes"><span class="ic">📝</span>笔记</div>
+    <div class="tab" data-v="acct" id="tab-acct"><span class="ic">💰</span>记账</div>
+    <div class="tab" data-v="settings" id="tab-settings"><span class="ic">⚙</span>设置</div>
+  </div>
+</div>
+
+<!-- ============ 笔记编辑器 ============ -->
+<div id="note-editor">
+  <div class="ed-head">
+    <button class="back" id="ed-back">‹ 返回</button>
+    <input id="ed-title" placeholder="无标题笔记">
+  </div>
+  <div class="ed-tools">
+    <select class="ed-nb" id="ed-nb"></select>
+    <button class="btn" id="ed-pin">📍 置顶</button>
+    <button class="btn" id="ed-star">☆ 收藏</button>
+    <button class="btn" id="ed-preview-toggle">👁 预览</button>
+    <button class="btn" id="ed-share">📤 分享</button>
+    <button class="btn" id="ed-up">↑</button>
+    <button class="btn" id="ed-down">↓</button>
+    <button class="btn danger" id="ed-del">🗑 删除</button>
+  </div>
+  <div class="ed-body">
+    <textarea id="ed-body" placeholder="开始写…（支持 Markdown）"></textarea>
+    <div class="preview" id="ed-preview" style="display:none"><div id="ed-preview-body"></div></div>
+    <div class="tag-row"><span id="ed-tags" class="tag-row" style="display:inline-flex"></span><input id="ed-tag-input" placeholder="回车加标签"></div>
+    <div class="ed-status" id="ed-status">已保存</div>
+  </div>
+</div>
+
+<!-- ============ 记一笔 ============ -->
+<div class="mask" id="acct-modal"><div class="modal">
+  <h3 id="am-title">💰 记一笔</h3>
+  <div class="seg"><button id="am-t-exp" class="on">支出</button><button id="am-t-inc">收入</button></div>
+  <label>金额（元）</label><input id="am-amount" type="number" step="0.01" min="0.01" placeholder="0.00" inputmode="decimal">
+  <label>分类</label><div class="cats" id="am-cats"></div>
+  <label>日期</label><input id="am-date" type="date">
+  <label>备注</label><input id="am-note" maxlength="120" placeholder="选填，如：午饭">
+  <div class="msg" id="am-msg"></div>
+  <div class="row"><button class="btn danger" id="am-del" style="display:none">删除</button><button class="btn" id="am-cancel">取消</button><button class="btn primary" id="am-save">保存</button></div>
+</div></div>
+
+<!-- ============ 同步设置 ============ -->
+<div class="mask" id="sync-modal"><div class="modal">
+  <h3>☁ 坚果云同步</h3>
+  <label>WebDAV 地址</label><input id="s-url" placeholder="https://dav.jianguoyun.com/dav/xxx">
+  <label>坚果云账号</label><input id="s-user">
+  <label>应用密码</label><input id="s-pass" type="password" placeholder="留空表示不修改">
+  <label class="chk" style="display:flex;align-items:center;gap:8px;margin-top:14px"><input type="checkbox" id="s-open-auto" style="width:auto;padding:0"> 打开应用时自动同步一次（默认关闭）</label>
+  <div class="msg" id="s-msg"></div>
+  <div class="row"><button class="btn" id="s-cancel">取消</button><button class="btn primary" id="s-ok">保存设置</button></div>
+</div></div>
+
+<!-- ============ 密钥 ============ -->
+<div class="mask" id="key-modal"><div class="modal">
+  <h3>🔑 数据加密密钥</h3>
+  <div class="msg" id="key-status" style="color:var(--sub);min-height:0"></div>
+  <label>密钥（与电脑端相同）</label><input id="key-value" type="text" placeholder="输入电脑端 key.json 中的密钥">
+  <div class="msg" id="key-msg"></div>
+  <div class="row"><button class="btn" id="key-cancel">关闭</button><button class="btn" id="key-gen">生成随机</button><button class="btn primary" id="key-save">保存</button></div>
+</div></div>
+
+<!-- ============ 成员管理 ============ -->
+<div class="mask" id="users-modal"><div class="modal">
+  <h3>👨‍👩‍👧 家庭成员</h3>
+  <div id="users-list"></div>
+  <label>新增成员（登录名 / 昵称）</label>
+  <div style="display:flex;gap:7px"><input id="new-user-login" placeholder="登录名" style="flex:1"><input id="new-user-alias" placeholder="昵称" style="flex:1"></div>
+  <label>管理员</label><select id="admin-select"></select>
+  <div class="msg" id="users-msg"></div>
+  <div class="row"><button class="btn" id="users-cancel">取消</button><button class="btn primary" id="users-ok">保存</button></div>
+</div></div>
+
+<!-- ============ 笔记本管理 ============ -->
+<div class="mask" id="nb-modal"><div class="modal">
+  <h3>📁 笔记本管理</h3>
+  <div id="nb-manage-list"></div>
+  <label>新笔记本名称</label><input id="nb-new-name" placeholder="最多 24 字">
+  <div class="msg" id="nb-msg"></div>
+  <div class="row"><button class="btn" id="nb-add">＋ 新建</button><button class="btn primary" id="nb-close">完成</button></div>
+</div></div>
+
+<!-- ============ 分享 ============ -->
+<div class="mask" id="share-modal"><div class="modal">
+  <h3>📤 分享笔记</h3>
+  <div style="font-size:12px;color:var(--sub);text-align:center;margin-bottom:12px" id="share-title"></div>
+  <div id="share-users"></div>
+  <div class="msg" id="share-msg"></div>
+  <div class="row"><button class="btn" id="share-cancel">取消</button><button class="btn primary" id="share-ok">确认分享</button></div>
+</div></div>
+
+<!-- ============ 通用确认 ============ -->
+<div class="mask" id="confirm-modal"><div class="modal" style="max-width:380px">
+  <h3 id="cf-title">确认</h3>
+  <div style="font-size:13px;line-height:1.7;color:var(--sub);text-align:center" id="cf-msg"></div>
+  <div class="row"><button class="btn" id="cf-cancel">取消</button><button class="btn danger" id="cf-ok">确定</button></div>
+</div></div>
+
+<div id="toast"></div>
+
+<script src="seed.js"></script>
+<script src="fernet.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
